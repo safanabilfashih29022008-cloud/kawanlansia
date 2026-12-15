@@ -1,0 +1,397 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Akun keluarga terautentikasi yang mengelola pendampingan lansia.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 3,
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "SeniorProfile": {
+      "title": "SeniorProfile",
+      "description": "Profil kebutuhan non-medis lansia dan kontak darurat keluarga.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "age": {
+          "type": "integer"
+        },
+        "relation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "address": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 300
+        },
+        "emergencyContactName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "emergencyContactPhone": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 30
+        },
+        "mobilityNotes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "favoriteActivities": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "nonMedicalReminders": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "age",
+        "relation",
+        "address",
+        "emergencyContactName",
+        "emergencyContactPhone",
+        "mobilityNotes",
+        "favoriteActivities",
+        "nonMedicalReminders",
+        "updatedAt"
+      ]
+    },
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "Preferensi tampilan dan daftar pendamping favorit pengguna.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "favoriteCompanionIds": {
+          "type": "array"
+        },
+        "largeTextMode": {
+          "type": "boolean"
+        },
+        "seededDemo": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "favoriteCompanionIds",
+        "largeTextMode",
+        "seededDemo",
+        "updatedAt"
+      ]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Jadwal pemesanan pendampingan non-medis untuk lansia.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "companionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "companionName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "companionInitials": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8
+        },
+        "companionAvatar": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "seniorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "serviceId": {
+          "type": "string",
+          "enum": [
+            "teman_ngobrol",
+            "jalan_pagi",
+            "antar_kegiatan",
+            "belanja_harian",
+            "hobi_ibadah"
+          ]
+        },
+        "serviceLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "dateISO": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "startTime": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 5,
+          "pattern": "^\\d{2}:\\d{2}$"
+        },
+        "durationHours": {
+          "type": "integer"
+        },
+        "address": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 300
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "totalCost": {
+          "type": "integer"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["terjadwal", "berlangsung", "selesai", "dibatalkan"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "companionId",
+        "companionName",
+        "companionInitials",
+        "companionAvatar",
+        "seniorName",
+        "serviceId",
+        "serviceLabel",
+        "dateISO",
+        "startTime",
+        "durationHours",
+        "address",
+        "notes",
+        "totalCost",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ActivityReport": {
+      "title": "ActivityReport",
+      "description": "Laporan kegiatan harian non-medis setelah sesi pendampingan selesai.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "bookingId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "companionName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "seniorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "dateISO": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "timeRange": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 40
+        },
+        "serviceLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "mood": {
+          "type": "string",
+          "enum": [
+            "Ceria & Bersemangat",
+            "Tenang & Nyaman",
+            "Lelah Ringan"
+          ]
+        },
+        "activitiesCompleted": {
+          "type": "array"
+        },
+        "companionNote": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "bookingId",
+        "companionName",
+        "seniorName",
+        "dateISO",
+        "timeRange",
+        "serviceLabel",
+        "mood",
+        "activitiesCompleted",
+        "companionNote",
+        "createdAt"
+      ]
+    },
+    "FamilyNote": {
+      "title": "FamilyNote",
+      "description": "Catatan dan pengingat bersama dari anggota keluarga untuk pendamping.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "author": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "pinned": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "author",
+        "text",
+        "pinned",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Akun keluarga pemilik data pendampingan (PII terisolasi khusus pemilik)."
+    },
+    "/users/{userId}/profiles/{profileId}": {
+      "schema": { "$ref": "#/entities/SeniorProfile" },
+      "description": "Profil lansia & kontak darurat milik userId."
+    },
+    "/users/{userId}/preferences/{prefId}": {
+      "schema": { "$ref": "#/entities/UserPreferences" },
+      "description": "Preferensi aplikasi dan pendamping favorit milik userId."
+    },
+    "/users/{userId}/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Daftar jadwal pendampingan non-medis milik userId."
+    },
+    "/users/{userId}/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ActivityReport" },
+      "description": "Laporan kegiatan harian untuk sesi pendampingan milik userId."
+    },
+    "/users/{userId}/notes/{noteId}": {
+      "schema": { "$ref": "#/entities/FamilyNote" },
+      "description": "Catatan keluarga bersama milik userId."
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "KawanLansia",
+  "description": "Aplikasi mobile layanan pendampingan non-medis untuk lansia: pemesanan pendamping terverifikasi, jadwal kunjungan, dan catatan aktivitas keluarga.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
